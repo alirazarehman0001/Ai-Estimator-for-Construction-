@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unread Notifications - LearnersCruise</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f5f7fa;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f5f7fa; padding: 20px 0;">
+        <tr>
+            <td align="center">
+                <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 12px; overflow: hidden;">
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; text-align: center;">
+                            <h1 style="color: #ffffff; font-size: 24px; margin: 0; font-weight: 700;">LearnersCruise</h1>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 30px;">
+                            <h2 style="color: #333; margin-top: 0;">Unread Notifications</h2>
+                            <p>Hello {{ admin_name }},</p>
+                            <p>You have <strong>{{ unread_count }}</strong> unread notification(s) that require your attention:</p>
+
+                            <div style="background-color: #f8f9fa; border-left: 4px solid #667eea; padding: 20px; margin: 20px 0; border-radius: 8px;">
+                                {% for notification in notifications %}
+                                <div style="padding: 15px; margin-bottom: 15px; background-color: #ffffff; border-radius: 6px; border: 1px solid #e9ecef;">
+                                    <p style="margin: 0 0 8px 0; color: #495057; font-size: 15px; font-weight: 600;">
+                                        {{ notification.message }}
+                                    </p>
+                                    <p style="margin: 0; color: #6c757d; font-size: 13px;">
+                                        <strong>Type:</strong> {{ notification.type }} | 
+                                        <strong>Time:</strong> {{ notification.created_at }}
+                                    </p>
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            <p style="color: #6c757d; font-size: 14px; margin-top: 20px;">
+                                Open the app to review and take action on these notifications.
+                            </p>
+
+                            <p>Best regards,<br>
+                            <strong>The {{ company_name }} Team</strong></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #f8f9fa; padding: 20px; text-align: center; border-top: 2px solid #e9ecef;">
+                            <p style="margin: 0 0 8px 0; color: #495057; font-size: 14px; font-weight: 600;">{{ company_name }}</p>
+                            <p style="margin: 0 0 10px 0; color: #6c757d; font-size: 13px;">This is an automated email. Please do not reply.</p>
+                            <p style="margin: 0; color: #6c757d; font-size: 13px;">
+                                Need help? <a href="mailto:{{ support_email }}" style="color: #667eea; text-decoration: none;">{{ support_email }}</a>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

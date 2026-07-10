@@ -1,0 +1,29 @@
+services:
+  ai_estimator_db:
+    image: postgres:17
+    container_name: ai_estimator-db
+    volumes:
+      - ai_estimator-data:/var/lib/postgresql/data/
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      - POSTGRES_USER=${DB_USERNAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - ai-estimator-network
+volumes:
+  ai_estimator-data:
+
+networks:
+  ai-estimator-network:
+    driver: bridge

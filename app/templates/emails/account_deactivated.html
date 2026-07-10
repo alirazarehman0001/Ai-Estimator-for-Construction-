@@ -1,0 +1,52 @@
+{% extends "emails/base.html" %}
+
+{% block content %}
+<h2 style="color: #2c3e50; font-size: 22px; margin: 0 0 15px 0;">⚠️ Account Deactivated</h2>
+
+<p style="color: #555; font-size: 15px; line-height: 1.5; margin: 0 0 10px 0;">Hello <strong>{{ user_name }}</strong>,</p>
+
+<p style="color: #555; font-size: 15px; line-height: 1.5; margin: 0 0 20px 0;">We're writing to inform you that your account has been deactivated by an administrator.</p>
+
+<table width="100%" cellpadding="0" cellspacing="0" style="margin: 20px 0;">
+    <tr>
+        <td style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-left: 4px solid #ff9800; padding: 15px; border-radius: 6px;">
+            <p style="margin: 0 0 8px 0; color: #555; font-size: 15px;">
+                <strong style="color: #f57c00;">⚠️ Account Access Suspended</strong>
+            </p>
+            <p style="margin: 0; color: #555; font-size: 14px; line-height: 1.6;">
+                Your account is currently inactive. You will not be able to log in or access any features until your account is reactivated by an administrator.
+            </p>
+        </td>
+    </tr>
+</table>
+
+{% if deactivation_reason %}
+<table width="100%" cellpadding="0" cellspacing="0" style="margin: 20px 0;">
+    <tr>
+        <td style="background: #f8f9fa; border-left: 4px solid #6c757d; padding: 15px; border-radius: 6px;">
+            <p style="margin: 0 0 8px 0; color: #555; font-size: 15px;">
+                <strong style="color: #495057;">📋 Reason</strong>
+            </p>
+            <p style="margin: 0; color: #555; font-size: 14px; line-height: 1.6;">
+                {{ deactivation_reason }}
+            </p>
+        </td>
+    </tr>
+</table>
+{% endif %}
+
+<table width="100%" cellpadding="0" cellspacing="0" style="margin: 20px 0;">
+    <tr>
+        <td style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-left: 4px solid #2196f3; padding: 15px; border-radius: 6px;">
+            <p style="margin: 0; color: #555; font-size: 14px; line-height: 1.6;">
+                <strong style="color: #1976d2;">❓ Need Help?</strong> If you believe this is an error or have questions about your account status, please contact our support team at <a href="mailto:{{ support_email }}" style="color: #1976d2; text-decoration: none;">{{ support_email }}</a>.
+            </p>
+        </td>
+    </tr>
+</table>
+
+<p style="margin: 20px 0 0 0; color: #555; font-size: 15px; padding-top: 15px; border-top: 1px solid #e9ecef;">
+    Best regards,<br>
+    <strong style="color: #667eea;">The {{ company_name }} Team</strong>
+</p>
+{% endblock %}
